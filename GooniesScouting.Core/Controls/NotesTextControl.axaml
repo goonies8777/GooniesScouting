@@ -1,0 +1,20 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:GooniesScouting.Core.ViewModels"
+             x:Class="GooniesScouting.Core.Controls.NotesTextControl"
+             x:DataType="vm:ScoutElementViewModel">
+  <Border Classes="elevated-card" Padding="14,12">
+    <StackPanel Spacing="8">
+      <TextBlock Text="{Binding Label}"
+                 FontSize="15"
+                 FontWeight="Medium"
+                 Foreground="{StaticResource TextPrimary}" />
+      <TextBox Text="{Binding TextValue}"
+               Watermark="{Binding Placeholder}"
+               AcceptsReturn="True"
+               TextWrapping="Wrap"
+               MinHeight="92"
+               VerticalContentAlignment="Top" />
+    </StackPanel>
+  </Border>
+</UserControl>

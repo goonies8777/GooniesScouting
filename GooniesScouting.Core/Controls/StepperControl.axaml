@@ -1,0 +1,67 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:GooniesScouting.Core.ViewModels"
+             x:Class="GooniesScouting.Core.Controls.StepperControl"
+             x:DataType="vm:ScoutElementViewModel">
+  <Border Classes="elevated-card" Padding="14,12">
+    <Grid ColumnDefinitions="*,Auto">
+      <StackPanel Grid.Column="0" VerticalAlignment="Center" Spacing="3" Margin="0,0,12,0">
+        <TextBlock Text="{Binding Label}"
+                   FontSize="15"
+                   FontWeight="Medium"
+                   Foreground="{StaticResource TextPrimary}"
+                   TextWrapping="Wrap" />
+        <TextBlock Text="{Binding PointsHint}"
+                   IsVisible="{Binding HasPointsHint}"
+                   FontSize="12"
+                   FontWeight="SemiBold"
+                   Foreground="{StaticResource BrandGoldAccent}" />
+      </StackPanel>
+
+      <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+        <Button Width="52" Height="52"
+                Command="{Binding DecrementCommand}"
+                Background="{StaticResource SurfaceCard}"
+                BorderBrush="{StaticResource BorderSubtle}"
+                BorderThickness="1"
+                CornerRadius="8"
+                HorizontalContentAlignment="Center"
+                VerticalContentAlignment="Center"
+                Cursor="Hand">
+          <TextBlock Text="−"
+                     FontSize="24"
+                     FontWeight="Bold"
+                     Foreground="{StaticResource TextPrimary}"
+                     VerticalAlignment="Center"
+                     HorizontalAlignment="Center" />
+        </Button>
+
+        <TextBlock Width="64"
+                   Text="{Binding IntValue}"
+                   FontFamily="{StaticResource MonoFont}"
+                   FontSize="28"
+                   FontWeight="ExtraBold"
+                   Foreground="{StaticResource TextPrimary}"
+                   TextAlignment="Center"
+                   VerticalAlignment="Center" />
+
+        <Button Width="52" Height="52"
+                Command="{Binding IncrementCommand}"
+                Background="{Binding PlusButtonBrush}"
+                BorderBrush="{StaticResource BorderSubtle}"
+                BorderThickness="1"
+                CornerRadius="8"
+                HorizontalContentAlignment="Center"
+                VerticalContentAlignment="Center"
+                Cursor="Hand">
+          <TextBlock Text="+"
+                     FontSize="24"
+                     FontWeight="Bold"
+                     Foreground="{StaticResource TextPrimary}"
+                     VerticalAlignment="Center"
+                     HorizontalAlignment="Center" />
+        </Button>
+      </StackPanel>
+    </Grid>
+  </Border>
+</UserControl>

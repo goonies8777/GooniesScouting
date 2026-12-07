@@ -1,0 +1,12 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:views="using:GooniesScouting.Core.Views"
+        x:Class="GooniesScouting.Core.Views.MainWindow"
+        Title="Goonies Scout — FTC Team #8777"
+        Width="1120"
+        Height="820"
+        MinWidth="380"
+        MinHeight="600"
+        Background="{StaticResource SurfaceBackground}">
+  <views:MainView />
+</Window>

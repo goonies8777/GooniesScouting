@@ -1,0 +1,71 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:GooniesScouting.Core.ViewModels"
+             x:Class="GooniesScouting.Core.Controls.ToggleControl"
+             x:DataType="vm:ScoutElementViewModel">
+  <Button Command="{Binding ToggleCommand}"
+          Background="{Binding ToggleCardBackground}"
+          BorderBrush="{Binding ToggleCardBorder}"
+          BorderThickness="1.5"
+          CornerRadius="8"
+          MinHeight="58"
+          Padding="14,12"
+          HorizontalAlignment="Stretch"
+          HorizontalContentAlignment="Stretch"
+          Cursor="Hand">
+    <Grid ColumnDefinitions="*,Auto">
+      <StackPanel Grid.Column="0" VerticalAlignment="Center" Spacing="2" Margin="0,0,12,0">
+        <TextBlock Text="{Binding Label}"
+                   FontSize="15"
+                   FontWeight="Medium"
+                   Foreground="{StaticResource TextPrimary}"
+                   TextWrapping="Wrap" />
+        <TextBlock Text="{Binding PointsHint}"
+                   IsVisible="{Binding HasPointsHint}"
+                   FontSize="12"
+                   FontWeight="SemiBold"
+                   Foreground="{StaticResource BrandGoldAccent}" />
+      </StackPanel>
+
+      <Border Grid.Column="1"
+              Width="74"
+              Height="34"
+              CornerRadius="17"
+              Background="{Binding ToggleTrackBackground}"
+              VerticalAlignment="Center"
+              Padding="4">
+        <Grid ColumnDefinitions="*,*">
+          <Border Grid.Column="0"
+                  IsVisible="{Binding !BoolValue}"
+                  Width="26" Height="26"
+                  CornerRadius="13"
+                  Background="{StaticResource TextPrimary}"
+                  HorizontalAlignment="Left" />
+          <TextBlock Grid.Column="1"
+                     IsVisible="{Binding !BoolValue}"
+                     Text="NO"
+                     FontSize="11"
+                     FontWeight="Bold"
+                     Foreground="{StaticResource TextSecondary}"
+                     VerticalAlignment="Center"
+                     HorizontalAlignment="Center" />
+
+          <TextBlock Grid.Column="0"
+                     IsVisible="{Binding BoolValue}"
+                     Text="YES"
+                     FontSize="11"
+                     FontWeight="ExtraBold"
+                     Foreground="#0F1117"
+                     VerticalAlignment="Center"
+                     HorizontalAlignment="Center" />
+          <Border Grid.Column="1"
+                  IsVisible="{Binding BoolValue}"
+                  Width="26" Height="26"
+                  CornerRadius="13"
+                  Background="#0F1117"
+                  HorizontalAlignment="Right" />
+        </Grid>
+      </Border>
+    </Grid>
+  </Button>
+</UserControl>

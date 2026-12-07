@@ -1,0 +1,33 @@
+## .NET / Visual Studio / Rider / Avalonia
+bin/
+obj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+.vs/
+.idea/
+.vscode/
+*.DotSettings.user
+TestResults/
+*.trx
+*.coverage
+*.coveragexml
+publish/
+artifacts/
+
+## Local SQLite / Scouting Data
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+## Secrets / Local Config
+appsettings.local.json
+.env
+*.secrets.json
+
+## OS
+.DS_Store
+Thumbs.db

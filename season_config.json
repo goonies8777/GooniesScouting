@@ -1,0 +1,141 @@
+{
+  "seasonKey": "2627",
+  "gameName": "BIOBUZZ",
+  "version": "1.0.0",
+  "phases": [
+    {
+      "id": "autonomous",
+      "name": "Autonomous",
+      "elements": [
+        {
+          "id": "auto_leave",
+          "label": "Robot Leave",
+          "type": "Boolean",
+          "points": 3
+        },
+        {
+          "id": "auto_park",
+          "label": "Robot Park",
+          "type": "Boolean",
+          "points": 5
+        },
+        {
+          "id": "auto_hive_shots",
+          "label": "Pollen",
+          "type": "Counter",
+          "points": 0,
+          "min": 0,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "id": "teleop",
+      "name": "TeleOp",
+      "elements": [
+        {
+          "id": "teleop_pollen_hive_shots",
+          "label": "Pollen",
+          "type": "Counter",
+          "points": 0,
+          "min": 0,
+          "max": 30
+        },
+        {
+          "id": "teleop_nectar_hive_shots",
+          "label": "Nectar",
+          "type": "Counter",
+          "points": 0,
+          "min": 0,
+          "max": 30
+        },
+        {
+          "id": "teleop_garden_elements",
+          "label": "Garden",
+          "type": "Counter",
+          "points": 1,
+          "min": 0,
+          "max": 40
+        },
+        {
+          "id": "teleop_missed_shots",
+          "label": "Missed Shots",
+          "type": "Counter",
+          "points": 0,
+          "min": 0,
+          "max": 30
+        },
+        {
+          "id": "teleop_defense",
+          "label": "Defense Effectiveness",
+          "type": "Selector",
+          "options": ["None", "Low", "Medium", "High"]
+        }
+      ]
+    },
+    {
+      "id": "endgame",
+      "name": "Endgame & Flowers",
+      "elements": [
+        {
+          "id": "endgame_flower_bottom_nectar",
+          "label": "Flowers: Bottom Nectar Bonus",
+          "type": "Counter",
+          "points": 5,
+          "min": 0,
+          "max": 4
+        },
+        {
+          "id": "endgame_flower_elements_owned",
+          "label": "Pollen Scored In Flowers",
+          "type": "Counter",
+          "points": 2,
+          "min": 0,
+          "max": 40
+        },
+        {
+          "id": "endgame_flowers_owned",
+          "label": "Flowers Owned at Buzzer (Top Nectar)",
+          "type": "Counter",
+          "points": 0,
+          "min": 0,
+          "max": 4
+        },
+        {
+          "id": "endgame_robot_park",
+          "label": "Robot Park — Endgame (Swarm RP)",
+          "type": "Boolean",
+          "points": 5
+        },
+        {
+          "id": "minor_fouls",
+          "label": "Minor Fouls Caused (5 pts to Opp)",
+          "type": "Counter",
+          "points": 0,
+          "min": 0,
+          "max": 15
+        },
+        {
+          "id": "major_fouls",
+          "label": "Major Fouls Caused (20 pts to Opp)",
+          "type": "Counter",
+          "points": 0,
+          "min": 0,
+          "max": 10
+        },
+        {
+          "id": "robot_disabled",
+          "label": "Robot Disabled / Brownout",
+          "type": "Boolean",
+          "points": 0
+        },
+        {
+          "id": "match_notes",
+          "label": "Scouter Match Notes",
+          "type": "Text",
+          "placeholder": "Pollen intake speed, Hive launch accuracy, Flower stacking/flipping, mechanism reliability..."
+        }
+      ]
+    }
+  ]
+}

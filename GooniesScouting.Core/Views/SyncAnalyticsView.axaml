@@ -1,0 +1,620 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:GooniesScouting.Core.ViewModels"
+             xmlns:models="using:GooniesScouting.Core.Models"
+             xmlns:lvc="using:LiveChartsCore.SkiaSharpView.Avalonia"
+             x:Class="GooniesScouting.Core.Views.SyncAnalyticsView"
+             x:DataType="vm:SyncAnalyticsViewModel">
+  <Grid>
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+      <StackPanel Spacing="16" Margin="16" MaxWidth="1180" HorizontalAlignment="Stretch">
+
+        <!-- 01: Local SQLite Queue & Sync Card -->
+        <Border Classes="card">
+          <StackPanel Spacing="14">
+            <Grid ColumnDefinitions="Auto,*,Auto">
+              <Border Grid.Column="0" Classes="section-badge" Margin="0,0,10,0">
+                <TextBlock Text="01" />
+              </Border>
+              <TextBlock Grid.Column="1" Classes="section-title" Text="Offline Queue, Cloud Sync &amp; Pit QR Transfer" />
+              <TextBlock Grid.Column="2"
+                         Text="{Binding LastSyncDisplay}"
+                         FontSize="12"
+                         Foreground="{StaticResource TextSecondary}"
+                         VerticalAlignment="Center" />
+            </Grid>
+
+            <UniformGrid Columns="3">
+              <Border Classes="elevated-card" Margin="0,0,8,0">
+                <StackPanel Spacing="4">
+                  <TextBlock Classes="field-label" Text="UNSYNCED LOCAL QUEUE" />
+                  <TextBlock Text="{Binding UnsyncedCount}"
+                             FontFamily="{StaticResource MonoFont}"
+                             FontSize="28"
+                             FontWeight="ExtraBold"
+                             Foreground="{StaticResource StatusOffline}" />
+                </StackPanel>
+              </Border>
+
+              <Border Classes="elevated-card" Margin="4,0">
+                <StackPanel Spacing="4">
+                  <TextBlock Classes="field-label" Text="TOTAL EVENT RECORDS" />
+                  <TextBlock Text="{Binding TotalEventRecords}"
+                             FontFamily="{StaticResource MonoFont}"
+                             FontSize="28"
+                             FontWeight="ExtraBold"
+                             Foreground="{StaticResource BrandGoldAccent}" />
+                </StackPanel>
+              </Border>
+
+              <Border Classes="elevated-card" Margin="8,0,0,0">
+                <StackPanel Spacing="4">
+                  <TextBlock Classes="field-label" Text="ACTIVE EVENT" />
+                  <TextBlock Text="{Binding ActiveEventDisplay}"
+                             FontSize="16"
+                             FontWeight="Bold"
+                             Foreground="{StaticResource TextPrimary}"
+                             TextTrimming="CharacterEllipsis"
+                             Margin="0,8,0,0" />
+                </StackPanel>
+              </Border>
+            </UniformGrid>
+
+            <WrapPanel Orientation="Horizontal">
+              <Button Classes="gold"
+                      Margin="0,0,10,8"
+                      IsEnabled="{Binding !IsBusy}"
+                      Command="{Binding SyncAllToCloudCommand}"
+                      Content="☁ Sync All to Cloud (Supabase)" />
+              <Button Classes="primary"
+                      Margin="0,0,10,8"
+                      IsEnabled="{Binding !IsBusy}"
+                      Command="{Binding PullEventDataCommand}"
+                      Content="⬇ Pull Event Data" />
+              <Button Classes="secondary"
+                      Margin="0,0,10,8"
+                      IsEnabled="{Binding !IsBusy}"
+                      Command="{Binding GenerateQrCodeCommand}"
+                      Content="▦ Generate Sync QR" />
+              <Button Classes="secondary"
+                      Margin="0,0,10,8"
+                      IsEnabled="{Binding !IsBusy}"
+                      Command="{Binding OpenImportModalCommand}"
+                      Content="📥 Import QR Payload" />
+            </WrapPanel>
+
+            <Border Background="{StaticResource SurfaceElevated}"
+                    BorderBrush="{StaticResource BorderSubtle}"
+                    BorderThickness="1"
+                    CornerRadius="8"
+                    Padding="12,8">
+              <TextBlock Text="{Binding StatusMessage}"
+                         FontSize="12"
+                         Foreground="{StaticResource TextSecondary}"
+                         TextWrapping="Wrap" />
+            </Border>
+          </StackPanel>
+        </Border>
+
+        <!-- 02: Capability Comparison Chart (LiveChartsCore) -->
+        <Border Classes="card">
+          <StackPanel Spacing="12">
+            <Grid ColumnDefinitions="Auto,*,Auto">
+              <Border Grid.Column="0" Classes="section-badge" Margin="0,0,10,0">
+                <TextBlock Text="02" />
+              </Border>
+              <TextBlock Grid.Column="1" Classes="section-title" Text="Robot Capability Comparison" />
+              <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+                <StackPanel Orientation="Horizontal" Spacing="5">
+                  <Ellipse Width="10" Height="10" Fill="{StaticResource BrandGoldAccent}" />
+                  <TextBlock Text="{Binding ChartLegendPrimary}" FontSize="11" Foreground="{StaticResource TextSecondary}" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Spacing="5" IsVisible="{Binding ShowSecondaryChartLegend}">
+                  <Ellipse Width="10" Height="10" Fill="{StaticResource BrandPurpleLight}" />
+                  <TextBlock Text="Max" FontSize="11" Foreground="{StaticResource TextSecondary}" />
+                </StackPanel>
+              </StackPanel>
+            </Grid>
+
+            <StackPanel Spacing="5">
+              <TextBlock Classes="field-label" Text="COMPARE ROBOTS BY METRIC (DRIVEN BY SEASON CONFIG)" />
+              <ComboBox ItemsSource="{Binding AvailableMetrics}"
+                        SelectedItem="{Binding SelectedMetric}"
+                        PlaceholderText="Select a robot capability metric..." />
+            </StackPanel>
+
+            <Border Background="{StaticResource SurfaceBackground}"
+                    BorderBrush="{StaticResource BorderSubtle}"
+                    BorderThickness="1"
+                    CornerRadius="8"
+                    Padding="8"
+                    Height="260">
+              <Grid>
+                <lvc:CartesianChart IsVisible="{Binding HasTeams}"
+                                    Series="{Binding ChartSeries}"
+                                    XAxes="{Binding XAxes}"
+                                    YAxes="{Binding YAxes}" />
+                <TextBlock IsVisible="{Binding HasNoTeams}"
+                           Text="Scout matches or pull event data from Supabase to compare robot capabilities."
+                           Foreground="{StaticResource TextSecondary}"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center" />
+              </Grid>
+            </Border>
+          </StackPanel>
+        </Border>
+
+        <!-- 03: Team Capability Matrix Table (Tap any team to view full breakdown) -->
+        <Border Classes="card">
+          <StackPanel Spacing="12">
+            <Grid ColumnDefinitions="Auto,*,Auto">
+              <Border Grid.Column="0" Classes="section-badge" Margin="0,0,10,0">
+                <TextBlock Text="03" />
+              </Border>
+              <TextBlock Grid.Column="1" Classes="section-title" Text="Team Capability Overview" />
+              <TextBlock Grid.Column="2"
+                         Text="Tap any team for full capability profile"
+                         FontSize="12"
+                         Foreground="{StaticResource BrandGoldAccent}"
+                         VerticalAlignment="Center" />
+            </Grid>
+
+            <!-- Table Header -->
+            <Border Background="{StaticResource SurfaceElevated}"
+                    BorderBrush="{StaticResource BorderSubtle}"
+                    BorderThickness="1"
+                    CornerRadius="8,8,0,0"
+                    Padding="12,10">
+              <Grid ColumnDefinitions="54,1.3*,44,1.1*,1.2*,1.2*,1.2*,0.9*">
+                <TextBlock Grid.Column="0" Classes="field-label" Text="RANK" />
+                <TextBlock Grid.Column="1" Classes="field-label" Text="TEAM" />
+                <TextBlock Grid.Column="2" Classes="field-label" Text="MP" TextAlignment="Center" />
+                <TextBlock Grid.Column="3" Classes="field-label" Text="{Binding SelectedMetricColumnHeader}" TextTrimming="CharacterEllipsis" />
+                <TextBlock Grid.Column="4" Classes="field-label" Text="AUTONOMOUS" />
+                <TextBlock Grid.Column="5" Classes="field-label" Text="TELEOP" />
+                <TextBlock Grid.Column="6" Classes="field-label" Text="ENDGAME" />
+                <TextBlock Grid.Column="7" Classes="field-label" Text="RELIABILITY" TextAlignment="Right" />
+              </Grid>
+            </Border>
+
+            <!-- Team Rows -->
+            <ItemsControl IsVisible="{Binding HasTeams}" ItemsSource="{Binding TeamRows}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:TeamCapabilityRowViewModel">
+                  <Button Command="{Binding SelectCommand}"
+                          Background="{Binding RowBackground}"
+                          BorderBrush="{Binding RowBorder}"
+                          BorderThickness="1,0,1,1"
+                          CornerRadius="0"
+                          Padding="12,10"
+                          HorizontalAlignment="Stretch"
+                          HorizontalContentAlignment="Stretch"
+                          Cursor="Hand">
+                    <Grid ColumnDefinitions="54,1.3*,44,1.1*,1.2*,1.2*,1.2*,0.9*">
+                      <TextBlock Grid.Column="0"
+                                 Text="{Binding RankDisplay}"
+                                 FontFamily="{StaticResource MonoFont}"
+                                 FontWeight="Bold"
+                                 Foreground="{StaticResource BrandGoldAccent}"
+                                 VerticalAlignment="Center" />
+
+                      <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center" Margin="0,0,8,0">
+                        <StackPanel Orientation="Horizontal" Spacing="6">
+                          <TextBlock Text="{Binding TeamNumber, StringFormat='#{0}'}"
+                                     FontFamily="{StaticResource MonoFont}"
+                                     FontWeight="ExtraBold"
+                                     FontSize="14"
+                                     Foreground="{StaticResource TextPrimary}" />
+                          <Border IsVisible="{Binding IsTeam8777}"
+                                  Background="{StaticResource BrandGoldAccent}"
+                                  CornerRadius="4"
+                                  Padding="5,1"
+                                  VerticalAlignment="Center">
+                            <TextBlock Text="8777"
+                                       FontSize="9"
+                                       FontWeight="ExtraBold"
+                                       Foreground="#0F1117" />
+                          </Border>
+                        </StackPanel>
+                        <TextBlock Text="{Binding TeamName}"
+                                   FontSize="12"
+                                   Foreground="{StaticResource TextSecondary}"
+                                   TextTrimming="CharacterEllipsis" />
+                      </StackPanel>
+
+                      <TextBlock Grid.Column="2"
+                                 Text="{Binding MatchesPlayed}"
+                                 FontFamily="{StaticResource MonoFont}"
+                                 Foreground="{StaticResource TextPrimary}"
+                                 TextAlignment="Center"
+                                 VerticalAlignment="Center" />
+
+                      <StackPanel Grid.Column="3" VerticalAlignment="Center" Margin="0,0,8,0">
+                        <TextBlock Text="{Binding SelectedMetricPrimary}"
+                                   FontFamily="{StaticResource MonoFont}"
+                                   FontWeight="ExtraBold"
+                                   FontSize="13"
+                                   Foreground="{StaticResource BrandGoldAccent}"
+                                   TextTrimming="CharacterEllipsis" />
+                        <TextBlock Text="{Binding SelectedMetricRange}"
+                                   FontSize="11"
+                                   Foreground="{StaticResource TextSecondary}"
+                                   TextTrimming="CharacterEllipsis" />
+                      </StackPanel>
+
+                      <TextBlock Grid.Column="4"
+                                 Text="{Binding AutoSummary}"
+                                 FontSize="11"
+                                 Foreground="{StaticResource TextPrimary}"
+                                 TextWrapping="Wrap"
+                                 VerticalAlignment="Center"
+                                 Margin="0,0,8,0" />
+
+                      <TextBlock Grid.Column="5"
+                                 Text="{Binding TeleOpSummary}"
+                                 FontSize="11"
+                                 Foreground="{StaticResource TextPrimary}"
+                                 TextWrapping="Wrap"
+                                 VerticalAlignment="Center"
+                                 Margin="0,0,8,0" />
+
+                      <TextBlock Grid.Column="6"
+                                 Text="{Binding EndgameSummary}"
+                                 FontSize="11"
+                                 Foreground="{StaticResource TextPrimary}"
+                                 TextWrapping="Wrap"
+                                 VerticalAlignment="Center"
+                                 Margin="0,0,8,0" />
+
+                      <TextBlock Grid.Column="7"
+                                 Text="{Binding ReliabilityDisplay}"
+                                 FontSize="11"
+                                 FontWeight="SemiBold"
+                                 Foreground="{Binding ReliabilityBrush}"
+                                 TextAlignment="Right"
+                                 TextWrapping="Wrap"
+                                 VerticalAlignment="Center" />
+                    </Grid>
+                  </Button>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <Border IsVisible="{Binding HasNoTeams}"
+                    Background="{StaticResource SurfaceBackground}"
+                    BorderBrush="{StaticResource BorderSubtle}"
+                    BorderThickness="1,0,1,1"
+                    CornerRadius="0,0,8,8"
+                    Padding="24">
+              <TextBlock Text="No match records found for this event yet. Scout a match to see robot capability profiles!"
+                         Foreground="{StaticResource TextSecondary}"
+                         HorizontalAlignment="Center" />
+            </Border>
+          </StackPanel>
+        </Border>
+
+        <!-- 04: Selected Robot Detailed Capability Profile -->
+        <Border Classes="card" IsVisible="{Binding HasSelectedTeam}">
+          <StackPanel Spacing="14" DataContext="{Binding SelectedTeamProfile}" x:DataType="models:TeamCapabilityProfile">
+            <Grid ColumnDefinitions="Auto,*,Auto">
+              <Border Grid.Column="0" Classes="section-badge" Margin="0,0,10,0">
+                <TextBlock Text="04" />
+              </Border>
+              <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                <TextBlock Classes="section-title" Text="{Binding TeamHeaderDisplay}" />
+                <Border IsVisible="{Binding IsTeam8777}"
+                        Background="{StaticResource BrandGoldAccent}"
+                        CornerRadius="4"
+                        Padding="6,2"
+                        VerticalAlignment="Center">
+                  <TextBlock Text="★ GOONIES #8777"
+                             FontSize="10"
+                             FontWeight="ExtraBold"
+                             Foreground="#0F1117" />
+                </Border>
+              </StackPanel>
+              <TextBlock Grid.Column="2"
+                         Text="{Binding MatchesPlayedDisplay}"
+                         FontFamily="{StaticResource MonoFont}"
+                         FontSize="12"
+                         FontWeight="Bold"
+                         Foreground="{StaticResource BrandGoldAccent}"
+                         VerticalAlignment="Center" />
+            </Grid>
+
+            <!-- What This Robot CAN / CANNOT Do + Risks Summary -->
+            <Border Classes="elevated-card">
+              <StackPanel Spacing="10">
+                <StackPanel Spacing="6" IsVisible="{Binding HasDemonstratedCapabilities}">
+                  <TextBlock Classes="field-label" Text="DEMONSTRATED CAPABILITIES (WHAT IT CAN DO)" Foreground="{StaticResource StatusOnline}" />
+                  <ItemsControl ItemsSource="{Binding DemonstratedCapabilities}">
+                    <ItemsControl.ItemsPanel>
+                      <ItemsPanelTemplate>
+                        <WrapPanel Orientation="Horizontal" />
+                      </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate x:DataType="x:String">
+                        <Border Background="#0D3326"
+                                BorderBrush="{StaticResource StatusOnline}"
+                                BorderThickness="1"
+                                CornerRadius="999"
+                                Padding="10,4"
+                                Margin="0,0,6,6">
+                          <TextBlock Text="{Binding StringFormat='✓ {0}'}"
+                                     FontSize="12"
+                                     FontWeight="SemiBold"
+                                     Foreground="{StaticResource TextPrimary}" />
+                        </Border>
+                      </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                  </ItemsControl>
+                </StackPanel>
+
+                <StackPanel Spacing="6" IsVisible="{Binding HasNotObservedCapabilities}">
+                  <TextBlock Classes="field-label" Text="NOT YET OBSERVED (WHAT IT HAS NOT DONE)" />
+                  <ItemsControl ItemsSource="{Binding NotObservedCapabilities}">
+                    <ItemsControl.ItemsPanel>
+                      <ItemsPanelTemplate>
+                        <WrapPanel Orientation="Horizontal" />
+                      </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate x:DataType="x:String">
+                        <Border Background="{StaticResource SurfaceCard}"
+                                BorderBrush="{StaticResource BorderSubtle}"
+                                BorderThickness="1"
+                                CornerRadius="999"
+                                Padding="10,4"
+                                Margin="0,0,6,6">
+                          <TextBlock Text="{Binding StringFormat='✕ {0}'}"
+                                     FontSize="12"
+                                     Foreground="{StaticResource TextSecondary}" />
+                        </Border>
+                      </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                  </ItemsControl>
+                </StackPanel>
+
+                <StackPanel Spacing="6" IsVisible="{Binding HasRiskFlags}">
+                  <TextBlock Classes="field-label" Text="RELIABILITY &amp; FOUL FLAGS" Foreground="{StaticResource StatusOffline}" />
+                  <ItemsControl ItemsSource="{Binding RiskFlags}">
+                    <ItemsControl.ItemsPanel>
+                      <ItemsPanelTemplate>
+                        <WrapPanel Orientation="Horizontal" />
+                      </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate x:DataType="x:String">
+                        <Border Background="#3B1419"
+                                BorderBrush="{StaticResource AllianceRed}"
+                                BorderThickness="1"
+                                CornerRadius="999"
+                                Padding="10,4"
+                                Margin="0,0,6,6">
+                          <TextBlock Text="{Binding StringFormat='⚠ {0}'}"
+                                     FontSize="12"
+                                     FontWeight="SemiBold"
+                                     Foreground="#FCA5A5" />
+                        </Border>
+                      </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                  </ItemsControl>
+                </StackPanel>
+              </StackPanel>
+            </Border>
+
+            <!-- Phase-by-Phase Statistical Breakdown -->
+            <ItemsControl ItemsSource="{Binding Phases}">
+              <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                  <StackPanel Spacing="12" />
+                </ItemsPanelTemplate>
+              </ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="models:PhaseCapabilitySummary">
+                  <Border Background="{StaticResource SurfaceBackground}"
+                          BorderBrush="{StaticResource BorderSubtle}"
+                          BorderThickness="1"
+                          CornerRadius="10"
+                          Padding="14">
+                    <StackPanel Spacing="10">
+                      <TextBlock Text="{Binding PhaseName}"
+                                 FontSize="14"
+                                 FontWeight="Bold"
+                                 Foreground="{StaticResource BrandPurpleLight}" />
+
+                      <ItemsControl ItemsSource="{Binding Elements}">
+                        <ItemsControl.ItemsPanel>
+                          <ItemsPanelTemplate>
+                            <StackPanel Spacing="8" />
+                          </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                          <DataTemplate x:DataType="models:ElementStatSummary">
+                            <Border Background="{StaticResource SurfaceCard}"
+                                    BorderBrush="{StaticResource BorderSubtle}"
+                                    BorderThickness="1"
+                                    CornerRadius="8"
+                                    Padding="12,10">
+                              <Grid ColumnDefinitions="Auto,*,Auto">
+                                <Border Grid.Column="0"
+                                        Background="{Binding StatusBackgroundBrush}"
+                                        BorderBrush="{Binding StatusBorderBrush}"
+                                        BorderThickness="1"
+                                        CornerRadius="6"
+                                        Padding="8,3"
+                                        MinWidth="74"
+                                        Margin="0,0,12,0"
+                                        VerticalAlignment="Center">
+                                  <TextBlock Text="{Binding CapabilityStatus}"
+                                             FontFamily="{StaticResource MonoFont}"
+                                             FontSize="11"
+                                             FontWeight="ExtraBold"
+                                             Foreground="{Binding StatusForegroundBrush}"
+                                             HorizontalAlignment="Center" />
+                                </Border>
+
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2" Margin="0,0,12,0">
+                                  <TextBlock Text="{Binding Label}"
+                                             FontSize="14"
+                                             FontWeight="SemiBold"
+                                             Foreground="{StaticResource TextPrimary}"
+                                             TextWrapping="Wrap" />
+                                  <TextBlock Text="{Binding SecondaryStatDisplay}"
+                                             FontSize="11"
+                                             Foreground="{StaticResource TextSecondary}"
+                                             TextWrapping="Wrap" />
+                                </StackPanel>
+
+                                <TextBlock Grid.Column="2"
+                                           Text="{Binding PrimaryStatDisplay}"
+                                           FontFamily="{StaticResource MonoFont}"
+                                           FontSize="15"
+                                           FontWeight="ExtraBold"
+                                           Foreground="{StaticResource BrandGoldAccent}"
+                                           VerticalAlignment="Center"
+                                           TextAlignment="Right" />
+                              </Grid>
+                            </Border>
+                          </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                      </ItemsControl>
+                    </StackPanel>
+                  </Border>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <!-- Scouter Match Notes -->
+            <Border Classes="elevated-card" IsVisible="{Binding HasNotes}">
+              <StackPanel Spacing="8">
+                <TextBlock Classes="field-label" Text="SCOUTER MATCH NOTES" />
+                <ItemsControl ItemsSource="{Binding Notes}">
+                  <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                      <StackPanel Spacing="6" />
+                    </ItemsPanelTemplate>
+                  </ItemsControl.ItemsPanel>
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="models:MatchNoteEntry">
+                      <Border Background="{StaticResource SurfaceCard}"
+                              BorderBrush="{StaticResource BorderSubtle}"
+                              BorderThickness="1"
+                              CornerRadius="6"
+                              Padding="10,8">
+                        <StackPanel Spacing="2">
+                          <TextBlock Text="{Binding HeaderDisplay}"
+                                     FontFamily="{StaticResource MonoFont}"
+                                     FontSize="11"
+                                     FontWeight="Bold"
+                                     Foreground="{StaticResource BrandGoldAccent}" />
+                          <TextBlock Text="{Binding Note}"
+                                     FontSize="13"
+                                     Foreground="{StaticResource TextPrimary}"
+                                     TextWrapping="Wrap" />
+                        </StackPanel>
+                      </Border>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </StackPanel>
+            </Border>
+          </StackPanel>
+        </Border>
+      </StackPanel>
+    </ScrollViewer>
+
+    <!-- Offline Pit QR Code Modal -->
+    <Border IsVisible="{Binding IsQrModalOpen}"
+            Background="#CC0F1117"
+            Padding="20">
+      <Border Classes="card"
+              MaxWidth="480"
+              VerticalAlignment="Center"
+              HorizontalAlignment="Stretch">
+        <StackPanel Spacing="14">
+          <Grid ColumnDefinitions="*,Auto">
+            <TextBlock Grid.Column="0" Classes="screen-title" FontSize="17" Text="OFFLINE PIT QR SYNC" />
+            <Button Grid.Column="1" Classes="secondary" Command="{Binding CloseQrModalCommand}" Content="✕" />
+          </Grid>
+
+          <TextBlock Text="{Binding QrSummaryText}"
+                     FontSize="12"
+                     Foreground="{StaticResource BrandGoldAccent}"
+                     TextWrapping="Wrap" />
+
+          <Border Background="#F8FAFC"
+                  CornerRadius="12"
+                  Padding="14"
+                  HorizontalAlignment="Center">
+            <Image Source="{Binding QrCodeBitmap}"
+                   Width="280"
+                   Height="280"
+                   Stretch="Uniform" />
+          </Border>
+
+          <StackPanel Spacing="4">
+            <TextBlock Classes="field-label" Text="COMPRESSED PAYLOAD (GZIP + BASE64)" />
+            <TextBox Text="{Binding QrPayloadText}"
+                     IsReadOnly="True"
+                     MaxHeight="74"
+                     TextWrapping="Wrap"
+                     FontFamily="{StaticResource MonoFont}"
+                     FontSize="11" />
+          </StackPanel>
+
+          <Button Classes="gold"
+                  HorizontalAlignment="Stretch"
+                  Command="{Binding CloseQrModalCommand}"
+                  Content="Done" />
+        </StackPanel>
+      </Border>
+    </Border>
+
+    <!-- Import QR Payload Modal -->
+    <Border IsVisible="{Binding IsImportModalOpen}"
+            Background="#CC0F1117"
+            Padding="20">
+      <Border Classes="card"
+              MaxWidth="520"
+              VerticalAlignment="Center"
+              HorizontalAlignment="Stretch">
+        <StackPanel Spacing="14">
+          <Grid ColumnDefinitions="*,Auto">
+            <TextBlock Grid.Column="0" Classes="screen-title" FontSize="17" Text="IMPORT OFFLINE QR PAYLOAD" />
+            <Button Grid.Column="1" Classes="secondary" Command="{Binding CloseImportModalCommand}" Content="✕" />
+          </Grid>
+
+          <TextBlock Text="Scan a scouter's Sync QR with a USB/camera barcode scanner or paste the GS1:... payload below to ingest records offline into SQLite."
+                     FontSize="12"
+                     Foreground="{StaticResource TextSecondary}"
+                     TextWrapping="Wrap" />
+
+          <TextBox Text="{Binding ImportPayloadInput}"
+                   Watermark="GS1:H4sIAAAAAAAAC..."
+                   AcceptsReturn="True"
+                   TextWrapping="Wrap"
+                   MinHeight="110"
+                   FontFamily="{StaticResource MonoFont}"
+                   FontSize="12" />
+
+          <Grid ColumnDefinitions="*,*">
+            <Button Grid.Column="0"
+                    Classes="secondary"
+                    Margin="0,0,5,0"
+                    HorizontalAlignment="Stretch"
+                    Command="{Binding CloseImportModalCommand}"
+                    Content="Cancel" />
+            <Button Grid.Column="1"
+                    Classes="gold"
+                    Margin="5,0,0,0"
+                    HorizontalAlignment="Stretch"
+                    Command="{Binding ImportQrPayloadCommand}"
+                    Content="Import Into SQLite" />
+          </Grid>
+        </StackPanel>
+      </Border>
+    </Border>
+  </Grid>
+</UserControl>

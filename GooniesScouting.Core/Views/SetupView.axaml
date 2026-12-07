@@ -1,0 +1,447 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:GooniesScouting.Core.ViewModels"
+             x:Class="GooniesScouting.Core.Views.SetupView"
+             x:DataType="vm:SetupViewModel">
+  <Grid>
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+      <StackPanel Spacing="16" Margin="16" MaxWidth="1120" HorizontalAlignment="Stretch">
+
+        <!-- 01: Event & Scouter Setup Card -->
+        <Border Classes="card">
+          <StackPanel Spacing="14">
+            <Grid ColumnDefinitions="Auto,*,Auto">
+              <Border Grid.Column="0" Classes="section-badge" Margin="0,0,10,0">
+                <TextBlock Text="01" />
+              </Border>
+              <TextBlock Grid.Column="1" Classes="section-title" Text="Event &amp; Scouter Setup" />
+              <Button Grid.Column="2"
+                      Classes="secondary"
+                      Command="{Binding ToggleSettingsCommand}"
+                      Content="⚙ API &amp; Cloud Settings" />
+            </Grid>
+
+            <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto">
+              <StackPanel Grid.Row="0" Grid.Column="0" Spacing="5" Margin="0,0,6,10">
+                <TextBlock Classes="field-label" Text="{Binding EventSelectorLabel}" />
+                <Grid ColumnDefinitions="*,Auto">
+                  <ComboBox Grid.Column="0"
+                            ItemsSource="{Binding AvailableEvents}"
+                            SelectedItem="{Binding SelectedEventOption}"
+                            PlaceholderText="{Binding EventPlaceholderText}"
+                            Margin="0,0,8,0">
+                    <ComboBox.ItemTemplate>
+                      <DataTemplate x:DataType="vm:EventOptionViewModel">
+                        <Grid ColumnDefinitions="*,Auto">
+                          <TextBlock Grid.Column="0"
+                                     Text="{Binding DisplayName}"
+                                     Foreground="{StaticResource TextPrimary}"
+                                     TextTrimming="CharacterEllipsis"
+                                     VerticalAlignment="Center" />
+                          <TextBlock Grid.Column="1"
+                                     IsVisible="{Binding IsMatchDataCached}"
+                                     Text="✓ Cached"
+                                     FontSize="11"
+                                     FontWeight="SemiBold"
+                                     Foreground="{StaticResource StatusOnline}"
+                                     Margin="10,0,0,0"
+                                     VerticalAlignment="Center" />
+                        </Grid>
+                      </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                  </ComboBox>
+                  <Button Grid.Column="1"
+                          Classes="secondary"
+                          Width="46"
+                          MinHeight="44"
+                          Padding="0"
+                          ToolTip.Tip="Refresh available events from TOA"
+                          IsEnabled="{Binding !IsBusy}"
+                          Command="{Binding RefreshEventsCommand}"
+                          Content="↻" />
+                </Grid>
+              </StackPanel>
+
+              <StackPanel Grid.Row="0" Grid.Column="1" Spacing="5" Margin="6,0,0,10">
+                <TextBlock Classes="field-label" Text="SCOUTER NAME" />
+                <TextBox Text="{Binding ScouterName}" Watermark="Your name or initials" />
+              </StackPanel>
+
+              <WrapPanel Grid.Row="1" Grid.ColumnSpan="2" Orientation="Horizontal">
+                <Button Classes="primary"
+                        Margin="0,0,10,8"
+                        IsEnabled="{Binding !IsBusy}"
+                        Command="{Binding LoadCacheEventCommand}"
+                        Content="⬇ Load / Cache Event (TOA)" />
+                <Button Classes="secondary"
+                        Margin="0,0,10,8"
+                        IsEnabled="{Binding !IsBusy}"
+                        Command="{Binding LoadSampleEventCommand}"
+                        Content="⚡ Load Offline Sample Event" />
+              </WrapPanel>
+            </Grid>
+
+            <!-- Cached Event & Status Banner -->
+            <Border Background="{StaticResource SurfaceElevated}"
+                    BorderBrush="{StaticResource BorderSubtle}"
+                    BorderThickness="1"
+                    CornerRadius="8"
+                    Padding="12,10">
+              <StackPanel Spacing="4">
+                <TextBlock Text="{Binding CachedEventBanner}"
+                           FontWeight="SemiBold"
+                           FontSize="13"
+                           Foreground="{StaticResource BrandGoldAccent}"
+                           TextWrapping="Wrap" />
+                <TextBlock Text="{Binding StatusMessage}"
+                           FontSize="12"
+                           Foreground="{StaticResource TextSecondary}"
+                           TextWrapping="Wrap" />
+              </StackPanel>
+            </Border>
+          </StackPanel>
+        </Border>
+
+        <!-- 02: Qualification Match Schedule -->
+        <Border Classes="card">
+          <StackPanel Spacing="12">
+            <Grid ColumnDefinitions="Auto,*,Auto">
+              <Border Grid.Column="0" Classes="section-badge" Margin="0,0,10,0">
+                <TextBlock Text="02" />
+              </Border>
+              <TextBlock Grid.Column="1" Classes="section-title" Text="Qualification Match Schedule" />
+              <TextBlock Grid.Column="2"
+                         Text="SQLite Offline Cache"
+                         FontSize="12"
+                         Foreground="{StaticResource TextSecondary}"
+                         VerticalAlignment="Center" />
+            </Grid>
+
+            <TextBox Text="{Binding MatchFilterText}"
+                     Watermark="Filter by match name or team number (e.g., 8777)..." />
+
+            <Border Background="{StaticResource SurfaceBackground}"
+                    BorderBrush="{StaticResource BorderSubtle}"
+                    BorderThickness="1"
+                    CornerRadius="8"
+                    Padding="6"
+                    MaxHeight="280">
+              <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <ItemsControl ItemsSource="{Binding FilteredMatches}">
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:MatchScheduleItemViewModel">
+                      <Button Command="{Binding SelectCommand}"
+                              Background="{Binding RowBackground}"
+                              BorderBrush="{Binding RowBorder}"
+                              BorderThickness="1"
+                              CornerRadius="8"
+                              Padding="12,10"
+                              Margin="0,0,0,6"
+                              HorizontalAlignment="Stretch"
+                              HorizontalContentAlignment="Stretch"
+                              Cursor="Hand">
+                        <Grid ColumnDefinitions="Auto,*,Auto">
+                          <StackPanel Grid.Column="0" VerticalAlignment="Center" MinWidth="82" Margin="0,0,14,0">
+                            <TextBlock Text="{Binding MatchName}"
+                                       FontWeight="Bold"
+                                       FontSize="14"
+                                       Foreground="{StaticResource TextPrimary}" />
+                            <TextBlock Text="{Binding ScheduledTime}"
+                                       FontSize="11"
+                                       Foreground="{StaticResource TextSecondary}" />
+                          </StackPanel>
+
+                          <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+                            <Border Background="{StaticResource AllianceRedTint}"
+                                    BorderBrush="{StaticResource AllianceRed}"
+                                    BorderThickness="1"
+                                    CornerRadius="6"
+                                    Padding="8,4">
+                              <TextBlock Text="{Binding RedSummary}"
+                                         FontFamily="{StaticResource MonoFont}"
+                                         FontSize="12"
+                                         FontWeight="Bold"
+                                         Foreground="{StaticResource TextPrimary}" />
+                            </Border>
+                            <TextBlock Text="vs"
+                                       FontSize="11"
+                                       Foreground="{StaticResource TextSecondary}"
+                                       VerticalAlignment="Center" />
+                            <Border Background="{StaticResource AllianceBlueTint}"
+                                    BorderBrush="{StaticResource AllianceBlue}"
+                                    BorderThickness="1"
+                                    CornerRadius="6"
+                                    Padding="8,4">
+                              <TextBlock Text="{Binding BlueSummary}"
+                                         FontFamily="{StaticResource MonoFont}"
+                                         FontSize="12"
+                                         FontWeight="Bold"
+                                         Foreground="{StaticResource TextPrimary}" />
+                            </Border>
+                          </StackPanel>
+
+                          <Border Grid.Column="2"
+                                  IsVisible="{Binding HasScoutedRecords}"
+                                  Background="{StaticResource BrandPurpleDark}"
+                                  BorderBrush="{StaticResource StatusOnline}"
+                                  BorderThickness="1"
+                                  CornerRadius="999"
+                                  Padding="8,3"
+                                  VerticalAlignment="Center">
+                            <TextBlock Text="{Binding ScoutedBadgeText}"
+                                       FontSize="11"
+                                       FontWeight="SemiBold"
+                                       Foreground="{StaticResource StatusOnline}" />
+                          </Border>
+                        </Grid>
+                      </Button>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </ScrollViewer>
+            </Border>
+          </StackPanel>
+        </Border>
+
+        <!-- 03: Alliance Robot Selection -->
+        <Border Classes="card">
+          <StackPanel Spacing="14">
+            <Grid ColumnDefinitions="Auto,*,Auto">
+              <Border Grid.Column="0" Classes="section-badge" Margin="0,0,10,0">
+                <TextBlock Text="03" />
+              </Border>
+              <TextBlock Grid.Column="1" Classes="section-title" Text="Select Target Robot" />
+              <TextBlock Grid.Column="2"
+                         Text="{Binding SelectedMatch.MatchName, FallbackValue='No Match'}"
+                         FontFamily="{StaticResource MonoFont}"
+                         FontWeight="Bold"
+                         Foreground="{StaticResource BrandGoldAccent}"
+                         VerticalAlignment="Center" />
+            </Grid>
+
+            <Grid ColumnDefinitions="*,*">
+              <!-- Red Alliance Column -->
+              <StackPanel Grid.Column="0" Spacing="10" Margin="0,0,7,0">
+                <Border Background="{StaticResource AllianceRed}" CornerRadius="6" Padding="10,6">
+                  <TextBlock Text="RED ALLIANCE"
+                             FontWeight="Bold"
+                             FontSize="12"
+                             LetterSpacing="1"
+                             Foreground="{StaticResource TextPrimary}"
+                             HorizontalAlignment="Center" />
+                </Border>
+
+                <ItemsControl ItemsSource="{Binding RedAllianceTeams}">
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:AllianceTeamButtonViewModel">
+                      <Button Command="{Binding SelectCommand}"
+                              Background="{Binding BackgroundBrush}"
+                              BorderBrush="{Binding BorderBrush}"
+                              BorderThickness="1.5"
+                              CornerRadius="10"
+                              MinHeight="76"
+                              Padding="14,10"
+                              Margin="0,0,0,10"
+                              HorizontalAlignment="Stretch"
+                              HorizontalContentAlignment="Stretch"
+                              Cursor="Hand">
+                        <Grid ColumnDefinitions="*,Auto">
+                          <StackPanel Grid.Column="0" Spacing="3" VerticalAlignment="Center">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                              <TextBlock Text="{Binding TeamNumber, StringFormat='#{0}'}"
+                                         FontFamily="{StaticResource MonoFont}"
+                                         FontSize="24"
+                                         FontWeight="ExtraBold"
+                                         Foreground="{StaticResource TextPrimary}" />
+                              <Border IsVisible="{Binding IsTeam8777}"
+                                      Background="{StaticResource BrandGoldAccent}"
+                                      CornerRadius="4"
+                                      Padding="6,2"
+                                      VerticalAlignment="Center">
+                                <TextBlock Text="GOONIES"
+                                           FontSize="10"
+                                           FontWeight="ExtraBold"
+                                           Foreground="#0F1117" />
+                              </Border>
+                            </StackPanel>
+                            <TextBlock Text="{Binding TeamName}"
+                                       FontSize="13"
+                                       Foreground="{StaticResource TextPrimary}"
+                                       Opacity="0.9"
+                                       TextTrimming="CharacterEllipsis" />
+                          </StackPanel>
+                          <StackPanel Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Right" Spacing="4">
+                            <TextBlock Text="{Binding StationLabel}"
+                                       FontSize="11"
+                                       FontWeight="Bold"
+                                       Foreground="{StaticResource TextPrimary}"
+                                       Opacity="0.8" />
+                            <TextBlock IsVisible="{Binding AlreadyScouted}"
+                                       Text="✓ Scouted"
+                                       FontSize="11"
+                                       FontWeight="Bold"
+                                       Foreground="{StaticResource BrandGoldAccent}" />
+                          </StackPanel>
+                        </Grid>
+                      </Button>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </StackPanel>
+
+              <!-- Blue Alliance Column -->
+              <StackPanel Grid.Column="1" Spacing="10" Margin="7,0,0,0">
+                <Border Background="{StaticResource AllianceBlue}" CornerRadius="6" Padding="10,6">
+                  <TextBlock Text="BLUE ALLIANCE"
+                             FontWeight="Bold"
+                             FontSize="12"
+                             LetterSpacing="1"
+                             Foreground="{StaticResource TextPrimary}"
+                             HorizontalAlignment="Center" />
+                </Border>
+
+                <ItemsControl ItemsSource="{Binding BlueAllianceTeams}">
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:AllianceTeamButtonViewModel">
+                      <Button Command="{Binding SelectCommand}"
+                              Background="{Binding BackgroundBrush}"
+                              BorderBrush="{Binding BorderBrush}"
+                              BorderThickness="1.5"
+                              CornerRadius="10"
+                              MinHeight="76"
+                              Padding="14,10"
+                              Margin="0,0,0,10"
+                              HorizontalAlignment="Stretch"
+                              HorizontalContentAlignment="Stretch"
+                              Cursor="Hand">
+                        <Grid ColumnDefinitions="*,Auto">
+                          <StackPanel Grid.Column="0" Spacing="3" VerticalAlignment="Center">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                              <TextBlock Text="{Binding TeamNumber, StringFormat='#{0}'}"
+                                         FontFamily="{StaticResource MonoFont}"
+                                         FontSize="24"
+                                         FontWeight="ExtraBold"
+                                         Foreground="{StaticResource TextPrimary}" />
+                              <Border IsVisible="{Binding IsTeam8777}"
+                                      Background="{StaticResource BrandGoldAccent}"
+                                      CornerRadius="4"
+                                      Padding="6,2"
+                                      VerticalAlignment="Center">
+                                <TextBlock Text="GOONIES"
+                                           FontSize="10"
+                                           FontWeight="ExtraBold"
+                                           Foreground="#0F1117" />
+                              </Border>
+                            </StackPanel>
+                            <TextBlock Text="{Binding TeamName}"
+                                       FontSize="13"
+                                       Foreground="{StaticResource TextPrimary}"
+                                       Opacity="0.9"
+                                       TextTrimming="CharacterEllipsis" />
+                          </StackPanel>
+                          <StackPanel Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Right" Spacing="4">
+                            <TextBlock Text="{Binding StationLabel}"
+                                       FontSize="11"
+                                       FontWeight="Bold"
+                                       Foreground="{StaticResource TextPrimary}"
+                                       Opacity="0.8" />
+                            <TextBlock IsVisible="{Binding AlreadyScouted}"
+                                       Text="✓ Scouted"
+                                       FontSize="11"
+                                       FontWeight="Bold"
+                                       Foreground="{StaticResource BrandGoldAccent}" />
+                          </StackPanel>
+                        </Grid>
+                      </Button>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </StackPanel>
+            </Grid>
+
+            <Button Classes="gold"
+                    IsEnabled="{Binding HasSelectedTeam}"
+                    Command="{Binding StartScoutingCommand}"
+                    HorizontalAlignment="Stretch"
+                    FontSize="15"
+                    MinHeight="54"
+                    Content="{Binding StartScoutingButtonText}" />
+          </StackPanel>
+        </Border>
+      </StackPanel>
+    </ScrollViewer>
+
+    <!-- Settings Modal Overlay -->
+    <Border IsVisible="{Binding IsSettingsOpen}"
+            Background="#CC0F1117"
+            Padding="20">
+      <Border Classes="card"
+              MaxWidth="620"
+              VerticalAlignment="Center"
+              HorizontalAlignment="Stretch">
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+          <StackPanel Spacing="14">
+            <Grid ColumnDefinitions="*,Auto">
+              <StackPanel Grid.Column="0" Spacing="2">
+                <TextBlock Classes="screen-title" FontSize="18" Text="API, CLOUD &amp; CONFIG SETTINGS" />
+                <TextBlock Text="{Binding ConfigSourceText, StringFormat='Active Season Config: {0}'}"
+                           FontSize="12"
+                           Foreground="{StaticResource BrandGoldAccent}" />
+              </StackPanel>
+              <Button Grid.Column="1"
+                      Classes="secondary"
+                      Command="{Binding ToggleSettingsCommand}"
+                      Content="✕" />
+            </Grid>
+
+            <StackPanel Spacing="5">
+              <TextBlock Classes="field-label" Text="THE ORANGE ALLIANCE API KEY (X-TOA-Key)" />
+              <TextBox Text="{Binding ToaApiKey}" PasswordChar="•" Watermark="Paste your TOA API key" />
+            </StackPanel>
+
+            <StackPanel Spacing="5">
+              <TextBlock Classes="field-label" Text="TOA APPLICATION ORIGIN (X-Application-Origin)" />
+              <TextBox Text="{Binding ToaAppOrigin}" Watermark="GooniesScouting-8777" />
+            </StackPanel>
+
+            <StackPanel Spacing="5">
+              <TextBlock Classes="field-label" Text="REGION KEY (OPTIONAL — FILTERS AVAILABLE TOA EVENTS)" />
+              <TextBox Text="{Binding RegionKey}" Watermark="e.g., FIM, USCA, USTX (leave blank for all regions)" />
+            </StackPanel>
+
+            <StackPanel Spacing="5">
+              <TextBlock Classes="field-label" Text="SUPABASE PROJECT URL" />
+              <TextBox Text="{Binding SupabaseUrl}" Watermark="https://your-project.supabase.co" />
+            </StackPanel>
+
+            <StackPanel Spacing="5">
+              <TextBlock Classes="field-label" Text="SUPABASE ANON KEY" />
+              <TextBox Text="{Binding SupabaseAnonKey}" PasswordChar="•" Watermark="eyJhbGciOi..." />
+            </StackPanel>
+
+            <StackPanel Spacing="5">
+              <TextBlock Classes="field-label" Text="REMOTE SEASON CONFIG URL (OPTIONAL GITHUB RAW JSON)" />
+              <TextBox Text="{Binding SeasonConfigUrl}" Watermark="https://raw.githubusercontent.com/.../season_config.json" />
+            </StackPanel>
+
+            <Grid ColumnDefinitions="*,*" Margin="0,6,0,0">
+              <Button Grid.Column="0"
+                      Classes="secondary"
+                      Margin="0,0,6,0"
+                      HorizontalAlignment="Stretch"
+                      Command="{Binding ToggleSettingsCommand}"
+                      Content="Cancel" />
+              <Button Grid.Column="1"
+                      Classes="gold"
+                      Margin="6,0,0,0"
+                      HorizontalAlignment="Stretch"
+                      IsEnabled="{Binding !IsBusy}"
+                      Command="{Binding SaveSettingsCommand}"
+                      Content="Save &amp; Reload Config" />
+            </Grid>
+          </StackPanel>
+        </ScrollViewer>
+      </Border>
+    </Border>
+  </Grid>
+</UserControl>

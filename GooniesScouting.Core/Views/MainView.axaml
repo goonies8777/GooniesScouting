@@ -1,0 +1,177 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:GooniesScouting.Core.ViewModels"
+             xmlns:views="using:GooniesScouting.Core.Views"
+             x:Class="GooniesScouting.Core.Views.MainView"
+             x:DataType="vm:MainViewModel"
+             Background="{StaticResource SurfaceBackground}">
+  <Grid RowDefinitions="Auto,Auto,*">
+
+    <!-- Top Brand Header Bar (Goonies #8777 Tactical Dark Engineering) -->
+    <Border Grid.Row="0"
+            BorderBrush="{StaticResource BorderSubtle}"
+            BorderThickness="0,0,0,1"
+            Padding="16,12">
+      <Border.Background>
+        <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+          <GradientStop Color="#2E1447" Offset="0" />
+          <GradientStop Color="#181B24" Offset="0.6" />
+          <GradientStop Color="#131620" Offset="1" />
+        </LinearGradientBrush>
+      </Border.Background>
+
+      <Grid ColumnDefinitions="Auto,*,Auto">
+        <!-- Skull & Crossed Wrenches Emblem -->
+        <Border Grid.Column="0"
+                Width="44"
+                Height="44"
+                CornerRadius="10"
+                Background="{StaticResource BrandPurplePrimary}"
+                BorderBrush="{StaticResource BrandGoldAccent}"
+                BorderThickness="1.5"
+                Padding="6"
+                Margin="0,0,12,0"
+                VerticalAlignment="Center">
+          <Viewbox Width="30" Height="30">
+            <Canvas Width="32" Height="32">
+              <!-- Crossed Wrenches -->
+              <Path Stroke="#F5B82E" StrokeThickness="2.4" StrokeLineCap="Round"
+                    Data="M 4,28 L 28,4 M 28,28 L 4,4" />
+              <!-- Stylized Geometric Skull -->
+              <Path Fill="#F8FAFC" Stroke="#0F1117" StrokeThickness="1.2"
+                    Data="M 16,6 C 10.5,6 7.5,9.6 7.5,14.5 C 7.5,17.8 9.2,20.2 11,21.5 L 11,25 L 21,25 L 21,21.5 C 22.8,20.2 24.5,17.8 24.5,14.5 C 24.5,9.6 21.5,6 16,6 Z" />
+              <!-- Eyes & Jaw -->
+              <Ellipse Canvas.Left="11.5" Canvas.Top="13" Width="3.4" Height="3.4" Fill="#2E1447" />
+              <Ellipse Canvas.Left="17.1" Canvas.Top="13" Width="3.4" Height="3.4" Fill="#2E1447" />
+              <Path Stroke="#2E1447" StrokeThickness="1.4"
+                    Data="M 14,22 L 14,25 M 16,22 L 16,25 M 18,22 L 18,25" />
+            </Canvas>
+          </Viewbox>
+        </Border>
+
+        <!-- Title & Tagline -->
+        <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <TextBlock Classes="screen-title" FontSize="20" Text="GOONIES SCOUT" />
+            <Border Background="{StaticResource BrandGoldAccent}"
+                    CornerRadius="4"
+                    Padding="6,2"
+                    VerticalAlignment="Center">
+              <TextBlock Text="#8777"
+                         FontFamily="{StaticResource MonoFont}"
+                         FontSize="11"
+                         FontWeight="ExtraBold"
+                         Foreground="#0F1117" />
+            </Border>
+            <Border Background="{StaticResource SurfaceElevated}"
+                    BorderBrush="{StaticResource BorderSubtle}"
+                    BorderThickness="1"
+                    CornerRadius="4"
+                    Padding="6,2"
+                    VerticalAlignment="Center">
+              <TextBlock Text="{Binding SeasonBadgeText}"
+                         FontFamily="{StaticResource MonoFont}"
+                         FontSize="11"
+                         FontWeight="Bold"
+                         Foreground="{StaticResource BrandPurpleLight}" />
+            </Border>
+          </StackPanel>
+          <TextBlock Text="FTC Team #8777 · Never Say Die"
+                     FontSize="12"
+                     Foreground="{StaticResource TextSecondary}" />
+        </StackPanel>
+
+        <!-- Top-Right Sync & Connectivity Status Pill -->
+        <Border Grid.Column="2"
+                Background="{StaticResource SurfaceCard}"
+                BorderBrush="{Binding SyncPillBorderBrush}"
+                BorderThickness="1"
+                CornerRadius="999"
+                Padding="12,6"
+                VerticalAlignment="Center">
+          <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+            <Ellipse Width="9" Height="9" Fill="{Binding SyncDotBrush}" VerticalAlignment="Center" />
+            <TextBlock Text="{Binding SyncBadgeText}"
+                       FontSize="12"
+                       FontWeight="SemiBold"
+                       Foreground="{StaticResource TextPrimary}"
+                       VerticalAlignment="Center" />
+          </StackPanel>
+        </Border>
+      </Grid>
+    </Border>
+
+    <!-- Primary Screen Navigation Tabs -->
+    <Border Grid.Row="1"
+            Background="{StaticResource SurfaceCard}"
+            BorderBrush="{StaticResource BorderSubtle}"
+            BorderThickness="0,0,0,1"
+            Padding="12,0">
+      <UniformGrid Columns="3" MaxWidth="760" HorizontalAlignment="Left">
+        <Button Command="{Binding SelectSetupTabCommand}"
+                Background="{Binding SetupTabBackground}"
+                BorderBrush="{Binding SetupTabBorder}"
+                BorderThickness="0,0,0,2.5"
+                CornerRadius="6,6,0,0"
+                Padding="16,12"
+                HorizontalAlignment="Stretch"
+                HorizontalContentAlignment="Center"
+                Cursor="Hand">
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <Border Classes="section-badge" Padding="6,2">
+              <TextBlock Text="01" FontSize="10" />
+            </Border>
+            <TextBlock Text="SETUP" FontWeight="Bold" FontSize="13" Foreground="{StaticResource TextPrimary}" VerticalAlignment="Center" />
+          </StackPanel>
+        </Button>
+
+        <Button Command="{Binding SelectScoutTabCommand}"
+                Background="{Binding ScoutTabBackground}"
+                BorderBrush="{Binding ScoutTabBorder}"
+                BorderThickness="0,0,0,2.5"
+                CornerRadius="6,6,0,0"
+                Padding="16,12"
+                HorizontalAlignment="Stretch"
+                HorizontalContentAlignment="Center"
+                Cursor="Hand">
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <Border Classes="section-badge" Padding="6,2">
+              <TextBlock Text="02" FontSize="10" />
+            </Border>
+            <TextBlock Text="SCOUT" FontWeight="Bold" FontSize="13" Foreground="{StaticResource TextPrimary}" VerticalAlignment="Center" />
+          </StackPanel>
+        </Button>
+
+        <Button Command="{Binding SelectAnalyticsTabCommand}"
+                Background="{Binding AnalyticsTabBackground}"
+                BorderBrush="{Binding AnalyticsTabBorder}"
+                BorderThickness="0,0,0,2.5"
+                CornerRadius="6,6,0,0"
+                Padding="16,12"
+                HorizontalAlignment="Stretch"
+                HorizontalContentAlignment="Center"
+                Cursor="Hand">
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <Border Classes="section-badge" Padding="6,2">
+              <TextBlock Text="03" FontSize="10" />
+            </Border>
+            <TextBlock Text="ANALYTICS" FontWeight="Bold" FontSize="13" Foreground="{StaticResource TextPrimary}" VerticalAlignment="Center" />
+          </StackPanel>
+        </Button>
+      </UniformGrid>
+    </Border>
+
+    <!-- Screen Viewport -->
+    <Grid Grid.Row="2">
+      <Panel IsVisible="{Binding IsSetupActive}">
+        <views:SetupView DataContext="{Binding SetupVm}" />
+      </Panel>
+      <Panel IsVisible="{Binding IsScoutActive}">
+        <views:ScoutingView DataContext="{Binding ScoutingVm}" />
+      </Panel>
+      <Panel IsVisible="{Binding IsAnalyticsActive}">
+        <views:SyncAnalyticsView DataContext="{Binding AnalyticsVm}" />
+      </Panel>
+    </Grid>
+  </Grid>
+</UserControl>

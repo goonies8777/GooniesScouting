@@ -1,0 +1,46 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- Goonies #8777 Brand Colors -->
+  <Color x:Key="BrandPurplePrimaryColor">#5B2C83</Color>
+  <Color x:Key="BrandPurpleDarkColor">#2E1447</Color>
+  <Color x:Key="BrandPurpleLightColor">#9D65D0</Color>
+  <Color x:Key="BrandGoldAccentColor">#F5B82E</Color>
+
+  <!-- Tactical Dark Surfaces -->
+  <Color x:Key="SurfaceBackgroundColor">#0F1117</Color>
+  <Color x:Key="SurfaceCardColor">#181B24</Color>
+  <Color x:Key="SurfaceElevatedColor">#222634</Color>
+  <Color x:Key="BorderSubtleColor">#2E3446</Color>
+
+  <!-- Text & Alliance Accents -->
+  <Color x:Key="TextPrimaryColor">#F8FAFC</Color>
+  <Color x:Key="TextSecondaryColor">#94A3B8</Color>
+  <Color x:Key="AllianceRedColor">#DC2626</Color>
+  <Color x:Key="AllianceRedTintColor">#3B1419</Color>
+  <Color x:Key="AllianceBlueColor">#2563EB</Color>
+  <Color x:Key="AllianceBlueTintColor">#132347</Color>
+  <Color x:Key="StatusOnlineColor">#10B981</Color>
+  <Color x:Key="StatusOfflineColor">#F59E0B</Color>
+
+  <!-- SolidColorBrushes -->
+  <SolidColorBrush x:Key="BrandPurplePrimary" Color="{StaticResource BrandPurplePrimaryColor}"/>
+  <SolidColorBrush x:Key="BrandPurpleDark" Color="{StaticResource BrandPurpleDarkColor}"/>
+  <SolidColorBrush x:Key="BrandPurpleLight" Color="{StaticResource BrandPurpleLightColor}"/>
+  <SolidColorBrush x:Key="BrandGoldAccent" Color="{StaticResource BrandGoldAccentColor}"/>
+  <SolidColorBrush x:Key="SurfaceBackground" Color="{StaticResource SurfaceBackgroundColor}"/>
+  <SolidColorBrush x:Key="SurfaceCard" Color="{StaticResource SurfaceCardColor}"/>
+  <SolidColorBrush x:Key="SurfaceElevated" Color="{StaticResource SurfaceElevatedColor}"/>
+  <SolidColorBrush x:Key="BorderSubtle" Color="{StaticResource BorderSubtleColor}"/>
+  <SolidColorBrush x:Key="TextPrimary" Color="{StaticResource TextPrimaryColor}"/>
+  <SolidColorBrush x:Key="TextSecondary" Color="{StaticResource TextSecondaryColor}"/>
+  <SolidColorBrush x:Key="AllianceRed" Color="{StaticResource AllianceRedColor}"/>
+  <SolidColorBrush x:Key="AllianceRedTint" Color="{StaticResource AllianceRedTintColor}"/>
+  <SolidColorBrush x:Key="AllianceBlue" Color="{StaticResource AllianceBlueColor}"/>
+  <SolidColorBrush x:Key="AllianceBlueTint" Color="{StaticResource AllianceBlueTintColor}"/>
+  <SolidColorBrush x:Key="StatusOnline" Color="{StaticResource StatusOnlineColor}"/>
+  <SolidColorBrush x:Key="StatusOffline" Color="{StaticResource StatusOfflineColor}"/>
+
+  <!-- Typography -->
+  <FontFamily x:Key="UiFont">Inter, Plus Jakarta Sans, Segoe UI, sans-serif</FontFamily>
+  <FontFamily x:Key="MonoFont">JetBrains Mono, Cascadia Mono, Consolas, Menlo, monospace</FontFamily>
+</ResourceDictionary>
