@@ -2,8 +2,8 @@
   <PropertyGroup>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <LangVersion>12.0</LangVersion>
-    <AvaloniaVersion>11.2.5</AvaloniaVersion>
+    <LangVersion>14.0</LangVersion>
+    <AvaloniaVersion>11.3.23</AvaloniaVersion>
     <Company>The Goonies - FTC Team #8777</Company>
     <Product>Goonies Scout</Product>
     <Authors>FTC Team #8777 The Goonies</Authors>

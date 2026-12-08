@@ -2,7 +2,7 @@
 
 *FTC Team #8777 · Never Say Die*
 
-A clean, offline-first, season-agnostic cross-platform **FIRST Tech Challenge (FTC)** scouting application built with **.NET 8, C#, and Avalonia UI** targeting Windows, Linux, macOS, Android, and iOS.
+A clean, offline-first, season-agnostic cross-platform **FIRST Tech Challenge (FTC)** scouting application built with **.NET 10, C#, and Avalonia UI** targeting Windows, Linux, macOS, Android, and iOS.
 
 ## Solution Structure
 
