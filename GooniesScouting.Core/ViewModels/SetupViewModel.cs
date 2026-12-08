@@ -238,6 +238,8 @@ public sealed partial class SetupViewModel : ObservableObject
 
     public bool HasSelectedTeam => SelectedMatch is not null && SelectedTeamButton is not null;
 
+    public ResponsiveLayoutState Layout { get; }
+
     public string StartScoutingButtonText => HasSelectedTeam
         ? $"START SCOUTING #{SelectedTeamButton!.TeamNumber} ({SelectedTeamButton.Alliance.ToUpperInvariant()}) →"
         : "SELECT A ROBOT ABOVE TO SCOUT";
@@ -248,7 +250,8 @@ public sealed partial class SetupViewModel : ObservableObject
         SeasonConfigService seasonConfig,
         ConnectivityService connectivity,
         Action<MatchSelectionContext> onStartScouting,
-        Func<Task> onSettingsOrDataChanged)
+        Func<Task> onSettingsOrDataChanged,
+        ResponsiveLayoutState? layout = null)
     {
         _database = database;
         _toaApi = toaApi;
@@ -256,6 +259,7 @@ public sealed partial class SetupViewModel : ObservableObject
         _connectivity = connectivity;
         _onStartScouting = onStartScouting;
         _onSettingsOrDataChanged = onSettingsOrDataChanged;
+        Layout = layout ?? new ResponsiveLayoutState();
     }
 
     public async Task InitializeAsync()

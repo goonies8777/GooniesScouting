@@ -15,12 +15,14 @@
             MaxWidth="540"
             VerticalAlignment="Center"
             HorizontalAlignment="Center"
-            Margin="20"
-            Padding="28">
+            Margin="16"
+            Padding="24">
       <StackPanel Spacing="14" HorizontalAlignment="Center">
         <TextBlock Text="NO ACTIVE MATCH SELECTED"
                    Classes="screen-title"
                    FontSize="18"
+                   TextWrapping="Wrap"
+                   TextAlignment="Center"
                    HorizontalAlignment="Center" />
         <TextBlock Text="Select a qualification match and tap a Red or Blue robot in Setup to begin live match scouting."
                    Foreground="{StaticResource TextSecondary}"
@@ -34,125 +36,250 @@
     </Border>
 
     <!-- Active Scouting Interface -->
-    <Grid IsVisible="{Binding HasActiveMatch}"
+    <Grid Classes="scout-root"
+          IsVisible="{Binding HasActiveMatch}"
           RowDefinitions="Auto,Auto,*,Auto"
           MaxWidth="960"
-          HorizontalAlignment="Stretch"
-          Margin="16">
+          HorizontalAlignment="Stretch">
 
       <!-- Alliance Match Header Banner -->
-      <Border Grid.Row="0"
-              Background="{Binding AllianceBannerTintBrush}"
-              BorderBrush="{Binding AllianceBannerBrush}"
-              BorderThickness="2"
-              CornerRadius="12"
-              Padding="16,12"
-              Margin="0,0,0,12">
-        <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto">
-          <StackPanel Grid.Row="0" Grid.Column="0" Spacing="4" Margin="0,0,14,0">
-            <StackPanel Orientation="Horizontal" Spacing="8">
-              <Border Background="{Binding AllianceBannerBrush}"
-                      CornerRadius="6"
-                      Padding="8,3">
-                <TextBlock Text="{Binding AllianceLabel}"
-                           FontSize="11"
+      <Panel Grid.Row="0">
+        <!-- Wide Header Banner (Desktop & Tablet) -->
+        <Border IsVisible="{Binding Layout.IsWide}"
+                Background="{Binding AllianceBannerTintBrush}"
+                BorderBrush="{Binding AllianceBannerBrush}"
+                BorderThickness="2"
+                CornerRadius="12"
+                Padding="16,12"
+                Margin="0,0,0,12">
+          <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto">
+            <StackPanel Grid.Row="0" Grid.Column="0" Spacing="4" Margin="0,0,14,0">
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <Border Background="{Binding AllianceBannerBrush}"
+                        CornerRadius="6"
+                        Padding="8,3">
+                  <TextBlock Text="{Binding AllianceLabel}"
+                             FontSize="11"
+                             FontWeight="ExtraBold"
+                             LetterSpacing="0.8"
+                             Foreground="{StaticResource TextPrimary}" />
+                </Border>
+                <Border Background="{StaticResource SurfaceCard}"
+                        BorderBrush="{StaticResource BorderSubtle}"
+                        BorderThickness="1"
+                        CornerRadius="6"
+                        Padding="8,3">
+                  <TextBlock Text="{Binding MatchName}"
+                             FontFamily="{StaticResource MonoFont}"
+                             FontSize="12"
+                             FontWeight="Bold"
+                             Foreground="{StaticResource TextPrimary}" />
+                </Border>
+                <Border IsVisible="{Binding IsTeam8777}"
+                        Background="{StaticResource BrandGoldAccent}"
+                        CornerRadius="6"
+                        Padding="8,3">
+                  <StackPanel Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
+                    <PathIcon Data="{StaticResource IconStarGeometry}" Width="11" Height="11" Foreground="#0F1117" />
+                    <TextBlock Text="GOONIES #8777"
+                               FontSize="11"
+                               FontWeight="ExtraBold"
+                               Foreground="#0F1117" />
+                  </StackPanel>
+                </Border>
+              </StackPanel>
+
+              <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                <TextBlock Text="{Binding TeamNumber, StringFormat='#{0}'}"
+                           FontFamily="{StaticResource MonoFont}"
+                           FontSize="30"
                            FontWeight="ExtraBold"
-                           LetterSpacing="0.8"
+                           Foreground="{StaticResource TextPrimary}" />
+                <TextBlock Text="{Binding TeamName}"
+                           FontSize="16"
+                           FontWeight="SemiBold"
+                           Foreground="{StaticResource TextPrimary}"
+                           Opacity="0.9"
+                           VerticalAlignment="Center"
+                           TextTrimming="CharacterEllipsis" />
+              </StackPanel>
+            </StackPanel>
+
+            <!-- Live Actions Logged Counter -->
+            <Border Grid.Row="0" Grid.Column="1"
+                    Background="{StaticResource SurfaceCard}"
+                    BorderBrush="{StaticResource BrandGoldAccent}"
+                    BorderThickness="1"
+                    CornerRadius="10"
+                    Padding="14,8"
+                    VerticalAlignment="Center">
+              <StackPanel HorizontalAlignment="Center" Spacing="2">
+                <TextBlock Text="ACTIONS LOGGED"
+                           FontSize="10"
+                           FontWeight="Bold"
+                           LetterSpacing="1"
+                           Foreground="{StaticResource TextSecondary}"
+                           HorizontalAlignment="Center" />
+                <TextBlock Text="{Binding LoggedActionsCount}"
+                           FontFamily="{StaticResource MonoFont}"
+                           FontSize="28"
+                           FontWeight="ExtraBold"
+                           Foreground="{StaticResource BrandGoldAccent}"
+                           HorizontalAlignment="Center" />
+                <TextBlock FontSize="11"
+                           FontFamily="{StaticResource MonoFont}"
+                           Foreground="{StaticResource TextSecondary}"
+                           HorizontalAlignment="Center">
+                  <Run Text="A:" />
+                  <Run Text="{Binding AutoActionsCount}" />
+                  <Run Text=" · T:" />
+                  <Run Text="{Binding TeleOpActionsCount}" />
+                  <Run Text=" · E:" />
+                  <Run Text="{Binding EndgameActionsCount}" />
+                </TextBlock>
+              </StackPanel>
+            </Border>
+
+            <!-- Save / Advance Confirmation Banner -->
+            <Border Grid.Row="1" Grid.ColumnSpan="2"
+                    IsVisible="{Binding HasSaveBanner}"
+                    Background="{StaticResource SurfaceCard}"
+                    BorderBrush="{StaticResource StatusOnline}"
+                    BorderThickness="1"
+                    CornerRadius="6"
+                    Padding="10,6"
+                    Margin="0,10,0,0">
+              <TextBlock Text="{Binding SaveBannerMessage}"
+                         FontSize="12"
+                         FontWeight="SemiBold"
+                         Foreground="{StaticResource StatusOnline}"
+                         TextWrapping="Wrap" />
+            </Border>
+          </Grid>
+        </Border>
+
+        <!-- Compact Header Banner (Phone / Narrow < 600dp) -->
+        <Border IsVisible="{Binding Layout.IsCompact}"
+                Background="{Binding AllianceBannerTintBrush}"
+                BorderBrush="{Binding AllianceBannerBrush}"
+                BorderThickness="2"
+                CornerRadius="10"
+                Padding="12,10"
+                Margin="0,0,0,8">
+          <StackPanel Spacing="6">
+            <WrapPanel Orientation="Horizontal">
+              <Border Background="{Binding AllianceBannerBrush}"
+                      CornerRadius="5"
+                      Padding="7,2"
+                      Margin="0,0,6,4">
+                <TextBlock Text="{Binding AllianceLabel}"
+                           FontSize="10.5"
+                           FontWeight="ExtraBold"
+                           LetterSpacing="0.5"
                            Foreground="{StaticResource TextPrimary}" />
               </Border>
               <Border Background="{StaticResource SurfaceCard}"
                       BorderBrush="{StaticResource BorderSubtle}"
                       BorderThickness="1"
-                      CornerRadius="6"
-                      Padding="8,3">
+                      CornerRadius="5"
+                      Padding="7,2"
+                      Margin="0,0,6,4">
                 <TextBlock Text="{Binding MatchName}"
                            FontFamily="{StaticResource MonoFont}"
-                           FontSize="12"
+                           FontSize="11"
                            FontWeight="Bold"
                            Foreground="{StaticResource TextPrimary}" />
               </Border>
               <Border IsVisible="{Binding IsTeam8777}"
                       Background="{StaticResource BrandGoldAccent}"
-                      CornerRadius="6"
-                      Padding="8,3">
-                <TextBlock Text="★ GOONIES #8777"
-                           FontSize="11"
-                           FontWeight="ExtraBold"
-                           Foreground="#0F1117" />
+                      CornerRadius="5"
+                      Padding="7,2"
+                      Margin="0,0,6,4">
+                <StackPanel Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
+                  <PathIcon Data="{StaticResource IconStarGeometry}" Width="10" Height="10" Foreground="#0F1117" />
+                  <TextBlock Text="GOONIES #8777"
+                             FontSize="10"
+                             FontWeight="ExtraBold"
+                             Foreground="#0F1117" />
+                </StackPanel>
               </Border>
-            </StackPanel>
+            </WrapPanel>
 
-            <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
-              <TextBlock Text="{Binding TeamNumber, StringFormat='#{0}'}"
+            <Grid ColumnDefinitions="Auto,*">
+              <TextBlock Grid.Column="0"
+                         Text="{Binding TeamNumber, StringFormat='#{0}'}"
                          FontFamily="{StaticResource MonoFont}"
-                         FontSize="30"
+                         FontSize="24"
                          FontWeight="ExtraBold"
-                         Foreground="{StaticResource TextPrimary}" />
-              <TextBlock Text="{Binding TeamName}"
-                         FontSize="16"
+                         Foreground="{StaticResource TextPrimary}"
+                         VerticalAlignment="Center" />
+              <TextBlock Grid.Column="1"
+                         Text="{Binding TeamName}"
+                         FontSize="15"
                          FontWeight="SemiBold"
                          Foreground="{StaticResource TextPrimary}"
                          Opacity="0.9"
+                         Margin="8,0,0,0"
                          VerticalAlignment="Center"
                          TextTrimming="CharacterEllipsis" />
-            </StackPanel>
+            </Grid>
+
+            <!-- Compact Live Actions Logged Strip -->
+            <Border Background="{StaticResource SurfaceCard}"
+                    BorderBrush="{StaticResource BrandGoldAccent}"
+                    BorderThickness="1"
+                    CornerRadius="8"
+                    Padding="10,5">
+              <Grid ColumnDefinitions="Auto,*">
+                <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                  <TextBlock Text="ACTIONS:"
+                             FontSize="10.5"
+                             FontWeight="Bold"
+                             LetterSpacing="0.8"
+                             Foreground="{StaticResource TextSecondary}"
+                             VerticalAlignment="Center" />
+                  <TextBlock Text="{Binding LoggedActionsCount}"
+                             FontFamily="{StaticResource MonoFont}"
+                             FontSize="16"
+                             FontWeight="ExtraBold"
+                             Foreground="{StaticResource BrandGoldAccent}"
+                             VerticalAlignment="Center" />
+                </StackPanel>
+                <TextBlock Grid.Column="1"
+                           FontSize="11"
+                           FontFamily="{StaticResource MonoFont}"
+                           Foreground="{StaticResource TextSecondary}"
+                           HorizontalAlignment="Right"
+                           VerticalAlignment="Center">
+                  <Run Text="A:" />
+                  <Run Text="{Binding AutoActionsCount}" />
+                  <Run Text=" · T:" />
+                  <Run Text="{Binding TeleOpActionsCount}" />
+                  <Run Text=" · E:" />
+                  <Run Text="{Binding EndgameActionsCount}" />
+                </TextBlock>
+              </Grid>
+            </Border>
+
+            <!-- Save / Advance Confirmation Banner -->
+            <Border IsVisible="{Binding HasSaveBanner}"
+                    Background="{StaticResource SurfaceCard}"
+                    BorderBrush="{StaticResource StatusOnline}"
+                    BorderThickness="1"
+                    CornerRadius="6"
+                    Padding="8,5">
+              <TextBlock Text="{Binding SaveBannerMessage}"
+                         FontSize="11.5"
+                         FontWeight="SemiBold"
+                         Foreground="{StaticResource StatusOnline}"
+                         TextWrapping="Wrap" />
+            </Border>
           </StackPanel>
-
-          <!-- Live Actions Logged Counter -->
-          <Border Grid.Row="0" Grid.Column="1"
-                  Background="{StaticResource SurfaceCard}"
-                  BorderBrush="{StaticResource BrandGoldAccent}"
-                  BorderThickness="1"
-                  CornerRadius="10"
-                  Padding="14,8"
-                  VerticalAlignment="Center">
-            <StackPanel HorizontalAlignment="Center" Spacing="2">
-              <TextBlock Text="ACTIONS LOGGED"
-                         FontSize="10"
-                         FontWeight="Bold"
-                         LetterSpacing="1"
-                         Foreground="{StaticResource TextSecondary}"
-                         HorizontalAlignment="Center" />
-              <TextBlock Text="{Binding LoggedActionsCount}"
-                         FontFamily="{StaticResource MonoFont}"
-                         FontSize="28"
-                         FontWeight="ExtraBold"
-                         Foreground="{StaticResource BrandGoldAccent}"
-                         HorizontalAlignment="Center" />
-              <TextBlock FontSize="11"
-                         FontFamily="{StaticResource MonoFont}"
-                         Foreground="{StaticResource TextSecondary}"
-                         HorizontalAlignment="Center">
-                <Run Text="A:" />
-                <Run Text="{Binding AutoActionsCount}" />
-                <Run Text=" · T:" />
-                <Run Text="{Binding TeleOpActionsCount}" />
-                <Run Text=" · E:" />
-                <Run Text="{Binding EndgameActionsCount}" />
-              </TextBlock>
-            </StackPanel>
-          </Border>
-
-          <!-- Save / Advance Confirmation Banner -->
-          <Border Grid.Row="1" Grid.ColumnSpan="2"
-                  IsVisible="{Binding HasSaveBanner}"
-                  Background="{StaticResource SurfaceCard}"
-                  BorderBrush="{StaticResource StatusOnline}"
-                  BorderThickness="1"
-                  CornerRadius="6"
-                  Padding="10,6"
-                  Margin="0,10,0,0">
-            <TextBlock Text="{Binding SaveBannerMessage}"
-                       FontSize="12"
-                       FontWeight="SemiBold"
-                       Foreground="{StaticResource StatusOnline}"
-                       TextWrapping="Wrap" />
-          </Border>
-        </Grid>
-      </Border>
+        </Border>
+      </Panel>
 
       <!-- Dynamic Phase Navigation Tabs from season_config.json -->
-      <ItemsControl Grid.Row="1" ItemsSource="{Binding Phases}" Margin="0,0,0,12">
+      <ItemsControl Grid.Row="1" ItemsSource="{Binding Phases}" Margin="0,0,0,10">
         <ItemsControl.ItemsPanel>
           <ItemsPanelTemplate>
             <UniformGrid Rows="1" />
@@ -165,16 +292,16 @@
                     BorderBrush="{Binding BorderBrush}"
                     BorderThickness="1.5"
                     CornerRadius="8"
-                    MinHeight="48"
-                    Margin="3,0"
+                    MinHeight="44"
+                    Padding="6,6"
+                    Margin="2,0"
                     HorizontalAlignment="Stretch"
                     HorizontalContentAlignment="Center"
                     VerticalContentAlignment="Center"
                     Cursor="Hand">
-              <TextBlock Text="{Binding Name}"
-                         Foreground="{Binding ForegroundBrush}"
-                         FontSize="14"
-                         FontWeight="Bold" />
+              <TextBlock Classes="phase-tab-text"
+                         Text="{Binding Name}"
+                         Foreground="{Binding ForegroundBrush}" />
             </Button>
           </DataTemplate>
         </ItemsControl.ItemTemplate>
@@ -186,52 +313,108 @@
                       ItemTemplate="{StaticResource ScoutElementSelector}">
           <ItemsControl.ItemsPanel>
             <ItemsPanelTemplate>
-              <StackPanel Spacing="12" />
+              <StackPanel Spacing="10" />
             </ItemsPanelTemplate>
           </ItemsControl.ItemsPanel>
         </ItemsControl>
       </ScrollViewer>
 
       <!-- Bottom Action Bar -->
-      <Border Grid.Row="3"
-              Background="{StaticResource SurfaceCard}"
-              BorderBrush="{StaticResource BorderSubtle}"
-              BorderThickness="1"
-              CornerRadius="12"
-              Padding="12"
-              Margin="0,12,0,0">
-        <Grid ColumnDefinitions="Auto,Auto,*,Auto">
-          <Button Grid.Column="0"
-                  Classes="secondary"
-                  Margin="0,0,10,0"
-                  IsEnabled="{Binding CanGoPreviousPhase}"
-                  Command="{Binding PreviousPhaseCommand}"
-                  Content="← Prev" />
+      <Panel Grid.Row="3">
+        <!-- Wide Bottom Action Bar -->
+        <Border IsVisible="{Binding Layout.IsWide}"
+                Background="{StaticResource SurfaceCard}"
+                BorderBrush="{StaticResource BorderSubtle}"
+                BorderThickness="1"
+                CornerRadius="12"
+                Padding="12"
+                Margin="0,12,0,0">
+          <Grid ColumnDefinitions="Auto,Auto,*,Auto">
+            <Button Grid.Column="0"
+                    Classes="secondary"
+                    Margin="0,0,10,0"
+                    IsEnabled="{Binding CanGoPreviousPhase}"
+                    Command="{Binding PreviousPhaseCommand}"
+                    Content="← Prev" />
 
-          <Button Grid.Column="1"
-                  Classes="secondary"
-                  Margin="0,0,10,0"
-                  IsEnabled="{Binding CanGoNextPhase}"
-                  Command="{Binding NextPhaseCommand}"
-                  Content="Next →" />
+            <Button Grid.Column="1"
+                    Classes="secondary"
+                    Margin="0,0,10,0"
+                    IsEnabled="{Binding CanGoNextPhase}"
+                    Command="{Binding NextPhaseCommand}"
+                    Content="Next →" />
 
-          <Button Grid.Column="2"
-                  Classes="secondary"
-                  Margin="0,0,10,0"
-                  Command="{Binding ResetFormCommand}"
-                  Content="Reset"
-                  HorizontalAlignment="Right" />
+            <Button Grid.Column="2"
+                    Classes="secondary"
+                    Margin="0,0,10,0"
+                    Command="{Binding ResetFormCommand}"
+                    Content="Reset"
+                    HorizontalAlignment="Right" />
 
-          <Button Grid.Column="3"
-                  Classes="gold"
-                  MinWidth="180"
-                  MinHeight="52"
-                  IsEnabled="{Binding !IsSaving}"
-                  Command="{Binding SaveMatchCommand}"
-                  FontSize="15"
-                  Content="✓ SAVE MATCH" />
-        </Grid>
-      </Border>
+            <Button Grid.Column="3"
+                    Classes="gold"
+                    MinWidth="180"
+                    MinHeight="52"
+                    IsEnabled="{Binding !IsSaving}"
+                    Command="{Binding SaveMatchCommand}"
+                    FontSize="15"
+                    Content="✓ SAVE MATCH" />
+          </Grid>
+        </Border>
+
+        <!-- Compact Bottom Action Bar (2-Row Thumb-Friendly Layout) -->
+        <Border IsVisible="{Binding Layout.IsCompact}"
+                Background="{StaticResource SurfaceCard}"
+                BorderBrush="{StaticResource BorderSubtle}"
+                BorderThickness="1"
+                CornerRadius="10"
+                Padding="8"
+                Margin="0,8,0,0">
+          <StackPanel Spacing="8">
+            <Grid ColumnDefinitions="*,*,*">
+              <Button Grid.Column="0"
+                      Classes="secondary"
+                      Margin="0,0,4,0"
+                      MinHeight="40"
+                      Padding="6,6"
+                      FontSize="13"
+                      HorizontalAlignment="Stretch"
+                      IsEnabled="{Binding CanGoPreviousPhase}"
+                      Command="{Binding PreviousPhaseCommand}"
+                      Content="← Prev" />
+
+              <Button Grid.Column="1"
+                      Classes="secondary"
+                      Margin="2,0"
+                      MinHeight="40"
+                      Padding="6,6"
+                      FontSize="13"
+                      HorizontalAlignment="Stretch"
+                      Command="{Binding ResetFormCommand}"
+                      Content="Reset" />
+
+              <Button Grid.Column="2"
+                      Classes="secondary"
+                      Margin="4,0,0,0"
+                      MinHeight="40"
+                      Padding="6,6"
+                      FontSize="13"
+                      HorizontalAlignment="Stretch"
+                      IsEnabled="{Binding CanGoNextPhase}"
+                      Command="{Binding NextPhaseCommand}"
+                      Content="Next →" />
+            </Grid>
+
+            <Button Classes="gold"
+                    HorizontalAlignment="Stretch"
+                    MinHeight="48"
+                    IsEnabled="{Binding !IsSaving}"
+                    Command="{Binding SaveMatchCommand}"
+                    FontSize="15"
+                    Content="✓ SAVE MATCH" />
+          </StackPanel>
+        </Border>
+      </Panel>
     </Grid>
   </Grid>
 </UserControl>

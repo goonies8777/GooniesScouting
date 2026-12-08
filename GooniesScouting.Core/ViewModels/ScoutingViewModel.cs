@@ -134,6 +134,8 @@ public sealed partial class ScoutingViewModel : ObservableObject
         ? new SolidColorBrush(Color.Parse("#3B1419"))
         : new SolidColorBrush(Color.Parse("#132347"));
 
+    public ResponsiveLayoutState Layout { get; }
+
     public bool CanGoPreviousPhase => SelectedPhase is not null && SelectedPhase.Index > 0;
     public bool CanGoNextPhase => SelectedPhase is not null && SelectedPhase.Index < Phases.Count - 1;
 
@@ -143,7 +145,8 @@ public sealed partial class ScoutingViewModel : ObservableObject
         BackgroundSyncManager syncManager,
         Func<string, string, int, Task<MatchSelectionContext?>> advanceMatchCallback,
         Func<Task> onRecordSavedCallback,
-        Action navigateToSetup)
+        Action navigateToSetup,
+        ResponsiveLayoutState? layout = null)
     {
         _database = database;
         _seasonConfigService = seasonConfigService;
@@ -151,6 +154,7 @@ public sealed partial class ScoutingViewModel : ObservableObject
         _advanceMatchCallback = advanceMatchCallback;
         _onRecordSavedCallback = onRecordSavedCallback;
         _navigateToSetup = navigateToSetup;
+        Layout = layout ?? new ResponsiveLayoutState();
 
         _seasonConfigService.ConfigUpdated += (_, _) =>
         {

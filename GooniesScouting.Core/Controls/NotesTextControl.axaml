@@ -8,6 +8,7 @@
       <TextBlock Text="{Binding Label}"
                  FontSize="15"
                  FontWeight="Medium"
+                 TextWrapping="Wrap"
                  Foreground="{StaticResource TextPrimary}" />
       <TextBox Text="{Binding TextValue}"
                Watermark="{Binding Placeholder}"

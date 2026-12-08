@@ -43,4 +43,15 @@
   <!-- Typography -->
   <FontFamily x:Key="UiFont">Inter, Plus Jakarta Sans, Segoe UI, sans-serif</FontFamily>
   <FontFamily x:Key="MonoFont">JetBrains Mono, Cascadia Mono, Consolas, Menlo, monospace</FontFamily>
+
+  <!-- Cross-Platform Vector Icons (avoids missing Unicode glyphs on Android) -->
+  <StreamGeometry x:Key="IconSettingsGeometry">M19.14,12.94 C19.18,12.64 19.2,12.33 19.2,12 C19.2,11.67 19.18,11.36 19.14,11.06 L21.16,9.48 C21.34,9.34 21.39,9.08 21.28,8.87 L19.36,5.55 C19.24,5.33 18.99,5.26 18.77,5.33 L16.38,6.29 C15.88,5.91 15.35,5.59 14.76,5.35 L14.4,2.81 C14.36,2.57 14.16,2.4 13.92,2.4 L10.08,2.4 C9.84,2.4 9.64,2.57 9.6,2.81 L9.24,5.35 C8.65,5.59 8.12,5.92 7.62,6.29 L5.23,5.33 C5.01,5.25 4.76,5.33 4.64,5.55 L2.72,8.87 C2.6,9.08 2.66,9.34 2.84,9.48 L4.86,11.06 C4.82,11.36 4.8,11.69 4.8,12 C4.8,12.31 4.82,12.64 4.86,12.94 L2.84,14.52 C2.66,14.66 2.61,14.92 2.72,15.13 L4.64,18.45 C4.76,18.67 5.01,18.74 5.23,18.67 L7.62,17.71 C8.12,18.09 8.65,18.41 9.24,18.65 L9.6,21.19 C9.64,21.43 9.84,21.6 10.08,21.6 L13.92,21.6 C14.16,21.6 14.36,21.43 14.4,21.19 L14.76,18.65 C15.35,18.41 15.88,18.08 16.38,17.71 L18.77,18.67 C18.99,18.75 19.24,18.67 19.36,18.45 L21.28,15.13 C21.4,14.92 21.34,14.66 21.16,14.52 L19.14,12.94 Z M12,15.6 C10.02,15.6 8.4,13.98 8.4,12 C8.4,10.02 10.02,8.4 12,8.4 C13.98,8.4 15.6,10.02 15.6,12 C15.6,13.98 13.98,15.6 12,15.6 Z</StreamGeometry>
+  <StreamGeometry x:Key="IconDownloadGeometry">M19,9 H15 V3 H9 V9 H5 L12,16 L19,9 Z M5,18 V20 H19 V18 H5 Z</StreamGeometry>
+  <StreamGeometry x:Key="IconBoltGeometry">M13,2 L4,14 H11 L10,22 L20,10 H13 L13,2 Z</StreamGeometry>
+  <StreamGeometry x:Key="IconCloudSyncGeometry">M19.35,10.04 C18.67,6.59 15.64,4 12,4 C9.11,4 6.6,5.64 5.35,8.04 C2.34,8.36 0,10.91 0,14 C0,17.31 2.69,20 6,20 H19 C21.76,20 24,17.76 24,15 C24,12.36 21.95,10.22 19.35,10.04 Z M14,13 V17 H10 V13 H7 L12,8 L17,13 H14 Z</StreamGeometry>
+  <StreamGeometry x:Key="IconQrGeometry">M3,3 H11 V11 H3 V3 Z M5,5 V9 H9 V5 H5 Z M13,3 H21 V11 H13 V3 Z M15,5 V9 H19 V5 H15 Z M3,13 H11 V21 H3 V13 Z M5,15 V19 H9 V15 H5 Z M13,13 H15 V15 H13 V13 Z M17,13 H21 V15 H17 V13 Z M13,17 H17 V19 H13 V17 Z M19,17 H21 V21 H17 V19 H19 V17 Z</StreamGeometry>
+  <StreamGeometry x:Key="IconImportGeometry">M19,3 H5 C3.9,3 3,3.9 3,5 V19 C3,20.1 3.9,21 5,21 H19 C20.1,21 21,20.1 21,19 V5 C21,3.9 20.1,3 19,3 Z M19,15 H15 C15,16.66 13.65,18 12,18 C10.35,18 9,16.66 9,15 H5 V5 H19 V15 Z M11,7 H13 V11 H15.5 L12,14.5 L8.5,11 H11 V7 Z</StreamGeometry>
+  <StreamGeometry x:Key="IconCloseGeometry">M19,6.41 L17.59,5 L12,10.59 L6.41,5 L5,6.41 L10.59,12 L5,17.59 L6.41,19 L12,13.41 L17.59,19 L19,17.59 L13.41,12 L19,6.41 Z</StreamGeometry>
+  <StreamGeometry x:Key="IconStarGeometry">M12,2 L15.09,8.26 L22,9.27 L17,14.14 L18.18,21.02 L12,17.77 L5.82,21.02 L7,14.14 L2,9.27 L8.91,8.26 L12,2 Z</StreamGeometry>
+  <StreamGeometry x:Key="IconWarningGeometry">M1,21 H23 L12,2 L1,21 Z M13,18 H11 V16 H13 V18 Z M13,14 H11 V10 H13 V14 Z</StreamGeometry>
 </ResourceDictionary>

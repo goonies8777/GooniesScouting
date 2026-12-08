@@ -19,6 +19,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     private readonly QrTransferService _qrTransfer;
     private readonly AnalyticsService _analytics;
 
+    public ResponsiveLayoutState Layout { get; } = new();
     public SetupViewModel SetupVm { get; }
     public ScoutingViewModel ScoutingVm { get; }
     public SyncAnalyticsViewModel AnalyticsVm { get; }
@@ -92,7 +93,8 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
             _syncManager,
             _seasonConfig,
             _qrTransfer,
-            _analytics);
+            _analytics,
+            Layout);
 
         SetupVm = new SetupViewModel(
             _database,
@@ -100,7 +102,8 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
             _seasonConfig,
             _connectivity,
             OnStartScoutingFromSetup,
-            OnDataOrSettingsChangedAsync);
+            OnDataOrSettingsChangedAsync,
+            Layout);
 
         ScoutingVm = new ScoutingViewModel(
             _database,
@@ -108,7 +111,8 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
             _syncManager,
             (matchKey, alliance, slot) => SetupVm.AdvanceToNextMatchAsync(matchKey, alliance, slot),
             () => AnalyticsVm.RefreshAsync(),
-            () => SelectedTabIndex = 0);
+            () => SelectedTabIndex = 0,
+            Layout);
 
         _syncManager.StatusChanged += OnSyncStatusChanged;
         _seasonConfig.ConfigUpdated += (_, cfg) =>

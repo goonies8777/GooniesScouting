@@ -3,9 +3,10 @@
         xmlns:views="using:GooniesScouting.Core.Views"
         x:Class="GooniesScouting.Core.Views.MainWindow"
         Title="Goonies Scout — FTC Team #8777"
+        Icon="avares://GooniesScouting.Core/Assets/goonies-icon.ico"
         Width="1120"
         Height="820"
-        MinWidth="380"
+        MinWidth="360"
         MinHeight="600"
         Background="{StaticResource SurfaceBackground}">
   <views:MainView />

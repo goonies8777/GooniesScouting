@@ -24,6 +24,7 @@
                    IsVisible="{Binding HasPointsHint}"
                    FontSize="12"
                    FontWeight="SemiBold"
+                   TextWrapping="Wrap"
                    Foreground="{StaticResource BrandGoldAccent}" />
       </StackPanel>
 

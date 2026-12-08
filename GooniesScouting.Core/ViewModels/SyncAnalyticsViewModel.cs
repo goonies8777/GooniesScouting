@@ -144,13 +144,16 @@ public sealed partial class SyncAnalyticsViewModel : ObservableObject
     public bool ShowSecondaryChartLegend =>
         SelectedMetric is not null && string.Equals(SelectedMetric.ElementType, "Counter", StringComparison.OrdinalIgnoreCase);
 
+    public ResponsiveLayoutState Layout { get; }
+
     public SyncAnalyticsViewModel(
         LocalDatabaseService database,
         SupabaseSyncService supabaseSync,
         BackgroundSyncManager syncManager,
         SeasonConfigService seasonConfigService,
         QrTransferService qrTransfer,
-        AnalyticsService analytics)
+        AnalyticsService analytics,
+        ResponsiveLayoutState? layout = null)
     {
         _database = database;
         _supabaseSync = supabaseSync;
@@ -158,6 +161,7 @@ public sealed partial class SyncAnalyticsViewModel : ObservableObject
         _seasonConfigService = seasonConfigService;
         _qrTransfer = qrTransfer;
         _analytics = analytics;
+        Layout = layout ?? new ResponsiveLayoutState();
 
         ConfigureEmptyChart();
     }
